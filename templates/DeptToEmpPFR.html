@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <center>
+        <h1>DeptToEmpPRF</h1>
+
+        {% for DEO in QLDEO %}
+        {% if DEO.emp_set.all %}
+        <h1>{{DEO.DNAME}}</h1>
+        <table border="3px">
+            <tr>
+                <th>ENAME</th>
+                <th>EMPNO</th>
+                <th>JOB</th>
+                <th>SAL</th>
+            </tr>
+
+            {% for EO in DEO.emp_set.all %}
+            <tr>
+                <td>{{EO.ENAME}}</td>
+                <td>{{EO.EMPNO}}</td>
+                <td>{{EO.JOB}}</td>
+                <td>{{EO.SAL}}</td>
+            </tr>
+            {% endfor %}
+            {% endif %}
+
+        </table>
+        {%endfor%}
+    </center>
+</body>
+</html>

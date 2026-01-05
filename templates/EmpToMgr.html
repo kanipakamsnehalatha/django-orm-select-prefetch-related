@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <center>
+        <h1>EmpToMgr</h1>
+        <table border="3px">
+            <tr>
+                <th>EMPNO</th>
+                <th>ENAME</th>
+                <th>MGR</th>
+                <th>JOB</th>
+                <th>MGR ENAME</th>
+                <th>MGR EMPNO</th>
+                <th>MGR JOB</th>
+
+            </tr>
+            {% for EMO in QLEMO %}
+            <tr>
+                <td>{{EMO.EMPNO}}</td>
+                <td>{{EMO.ENAME}}</td>
+                <td>{{EMO.MGR}}</td>
+                <td>{{EMO.JOB}}</td>
+                <td>{{EMO.MGR.ENAME}}</td>
+                <td>{{EMO.MGR.EMPNO}}</td>
+                <td>{{EMO.MGR.JOB}}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </center>
+</body>
+</html>`

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+   <center>
+    <h1>EmpToDeptToMgr</h1>
+    <table border="4px">
+        <tr>
+            <th>ENAME</th>
+            <th>EMPNO</th>
+            <th>MGR NAME</th>
+            <th>DNAME</th>
+        </tr>
+
+        {% for EDMO in QLEDMO %}
+
+        <tr>
+            <td>{{EDMO.ENAME}}</td>
+            <td>{{EDMO.EMPNO}}</td>
+            <td>{{EDMO.MGR.ENAME}}</td>
+            <td>{{EDMO.DEPTNO.DNAME}}</td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+   </center> 
+</body>
+</html>
